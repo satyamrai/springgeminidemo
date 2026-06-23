@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: springgeminidemo
+  datasource:
+    url: jdbc:mysql://localhost:3306/chatMemory
+    username: root
+    password: Admin@123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  docker:
+    compose:
+      stop:
+        command: DOWN
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      embedding.options.model: nomic-embed-text
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY}
+        chat:
+          options:
+            model: gemini-2.5-flash
+            temperature: 0.7
+            max-output-tokens: 2000
+    model:
+      chat: google-genai
+      embedding: ollama
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
+    vectorstore:
+      qdrant:
+        host: localhost
+        port: 6334
+        collection-name: test_collection
+        initialize-schema: true
+
+logging:
+  level:
+    org:
+      springframework:
+        ai:
+          chat:
+            client:
+              advisor: DEBUG
+    root: INFO
